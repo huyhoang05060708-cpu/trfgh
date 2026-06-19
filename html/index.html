@@ -1,0 +1,835 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống tư vấn tuyển sinh Đại học Đà Nẵng</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ================= LOADING ================= -->
+<div id="loading-screen">
+    <div class="loader"></div>
+    <h2>Đang tải dữ liệu tuyển sinh...</h2>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="container nav-container">
+
+        <div class="logo">
+            <img src="/ima/logoudn.png" alt="UDN Logo">
+            <span>UDN Admission</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="nganh.html">Tra cứu ngành</a></li>
+                <li><a href="tinhdiem.html">Tính điểm</a></li>
+                <li><a href="sosanh.html">So sánh trường</a></li>
+                <li><a href="map.html">Bản đồ</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="darkModeBtn"><i class="fa-solid fa-moon"></i></button>
+            <div class="menu-toggle" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+
+    <div class="hero-content" data-aos="fade-up">
+
+        <h1>
+            Hệ thống tư vấn tuyển sinh
+            <span>Đại học Đà Nẵng</span>
+        </h1>
+
+        <p>
+            Khám phá ngành học phù hợp, tính điểm xét tuyển,
+            so sánh trường và nhận tư vấn tuyển sinh thông minh.
+        </p>
+
+        <div class="search-box">
+            <input type="text"
+                   id="quickSearch"
+                   placeholder="Tìm ngành học hoặc trường...">
+
+            <button>
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <div class="hero-buttons">
+
+            <a href="nganh.html" class="btn primary">
+                Tra cứu ngành
+            </a>
+
+            <a href="tinhdiem.html" class="btn secondary">
+                Tính điểm
+            </a>
+
+            <a href="sosanh.html" class="btn outline">
+                So sánh trường
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+
+    <div class="container">
+
+        <div class="stat-card">
+            <h2 id="schoolCount">11</h2>
+            <p>Đơn vị đào tạo</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="majorCount">150+</h2>
+            <p>Ngành đào tạo</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>28.75</h2>
+            <p>Điểm chuẩn cao nhất</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Công nghệ thông tin</h2>
+            <p>Ngành hot nhất</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="intro">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Hệ thống Đại học Đà Nẵng</h2>
+
+            <p>
+                Bao gồm các trường đại học thành viên,
+                viện nghiên cứu và đơn vị đào tạo chất lượng cao.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SCHOOL LIST ================= -->
+<section class="schools">
+
+    <div class="container">
+
+        <div class="school-grid">
+
+            <!-- VKU -->
+
+            <div class="school-card" data-aos="zoom-in">
+                <img src="/ima/vku.jpg" alt="VKU">
+
+                <div class="school-content">
+
+                    <h3>
+                        Trường Công nghệ Thông tin
+                        và Truyền thông Việt Hàn
+                    </h3>
+
+                    <p>
+                        Trung tâm đào tạo CNTT, AI,
+                        An toàn thông tin và chuyển đổi số.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            470 Trần Đại Nghĩa, Đà Nẵng
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-money-bill"></i>
+                            16 - 20 triệu/năm
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-star"></i>
+                            Điểm chuẩn: 24.5
+                        </li>
+                    </ul>
+                </div>
+                    <button class="detail-btn" onclick="openSchoolModal(1)">
+                        Xem chi tiết
+                    </button>
+
+                
+            </div>
+
+            <!-- BÁCH KHOA -->
+
+            <div class="school-card" data-aos="zoom-in">
+
+                <img src="/ima/bachkhoa.jpg" alt="Bách khoa">
+
+                <div class="school-content">
+
+                    <h3>
+                        Trường Đại học Bách khoa
+                    </h3>
+
+                    <p>
+                        Trường kỹ thuật hàng đầu khu vực miền Trung.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            54 Nguyễn Lương Bằng
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-money-bill"></i>
+                            20 - 35 triệu/năm
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-star"></i>
+                            Điểm chuẩn: 27.1
+                        </li>
+                    </ul>
+                </div>
+                    <button class="detail-btn" onclick="openSchoolModal(2)">
+                        Xem chi tiết
+                    </button>
+
+
+            </div>
+
+            <!-- KINH TẾ -->
+
+            <div class="school-card" data-aos="zoom-in">
+
+                <img src="/ima/kinhte.jpg" alt="Kinh tế">
+
+                <div class="school-content">
+
+                    <h3>
+                        Trường Đại học Kinh tế
+                    </h3>
+
+                    <p>
+                        Đào tạo kinh doanh, marketing,
+                        logistics và tài chính.
+                    </p>
+
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            71 Ngũ Hành Sơn
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-money-bill"></i>
+                            18 - 28 triệu/năm
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-star"></i>
+                            Điểm chuẩn: 26.8
+                        </li>
+                    </ul>
+                </div>
+                    <button class="detail-btn" onclick="openSchoolModal(3)">
+                        Xem chi tiết
+                    </button>
+
+            </div>
+
+
+        <!-- SƯ PHẠM -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/supham.jpg" alt="Sư phạm">
+
+            <div class="school-content">
+
+                <h3>Trường Đại học Sư phạm</h3>
+
+                <p>
+                    Trung tâm đào tạo giáo viên và khoa học cơ bản.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        459 Tôn Đức Thắng
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        13 - 18 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 25.2
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(4)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        <!-- NGOẠI NGỮ -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/ngoaingu.jpg" alt="Ngoại ngữ">
+
+            <div class="school-content">
+
+                <h3>Trường Đại học Ngoại ngữ</h3>
+
+                <p>
+                    Đào tạo ngôn ngữ quốc tế và biên phiên dịch.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        131 Lương Nhữ Hộc
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        16 - 22 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 26.4
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(5)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        <!-- SPKT -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/spkt.png" alt="SPKT">
+
+            <div class="school-content">
+
+                <h3>Trường Đại học Sư phạm Kỹ thuật</h3>
+
+                <p>
+                    Chuyên đào tạo kỹ sư thực hành và công nghệ ứng dụng.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        48 Cao Thắng
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        15 - 22 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 24.0
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(6)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        <!-- Y DƯỢC -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/yduoc.jpg" alt="Y Dược">
+
+            <div class="school-content">
+
+                <h3>Trường Đại học Y Dược</h3>
+
+                <p>
+                    Đào tạo bác sĩ, dược sĩ và nhân lực y tế chất lượng cao.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        99 Hùng Vương
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        28 - 60 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 28.75
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(7)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        <!-- KONTUM -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/kontum.jpg" alt="Kon Tum">
+
+            <div class="school-content">
+
+                <h3>Phân hiệu ĐH Đà Nẵng tại Kon Tum</h3>
+
+                <p>
+                    Đào tạo đa ngành cho khu vực Tây Nguyên.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Kon Tum
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        12 - 18 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 18.0
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(8)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        <!-- VIỆT ANH -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/vietanh.jpg" alt="VNUK">
+
+            <div class="school-content">
+
+                <h3>Viện Nghiên cứu và Đào tạo Việt - Anh</h3>
+
+                <p>
+                    Chương trình quốc tế chuẩn Anh Quốc.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        158A Lê Lợi
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        45 - 65 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 23.5
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(9)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        <!-- DNIIT -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/dniit.jpg" alt="DNIIT">
+
+            <div class="school-content">
+
+                <h3>Viện Công nghệ Quốc tế DNIIT</h3>
+
+                <p>
+                    Đào tạo CNTT theo chuẩn doanh nghiệp quốc tế.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Đại học Bách khoa
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        40 - 70 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 22.0
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(10)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        <!-- AIST -->
+
+        <div class="school-card" data-aos="zoom-in">
+
+            <img src="/ima/asit.png" alt="AIST">
+
+            <div class="school-content">
+
+                <h3>Viện Khoa học Công nghệ Tiên tiến</h3>
+
+                <p>
+                    Nghiên cứu và đào tạo công nghệ tiên tiến.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Đà Nẵng
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-money-bill"></i>
+                        30 - 50 triệu/năm
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-star"></i>
+                        Điểm chuẩn: 22.5
+                    </li>
+                </ul>
+            </div>
+                <button class="detail-btn" onclick="openSchoolModal(11)">
+                    Xem chi tiết
+                </button>
+
+        </div>
+
+        </div>
+    </div>
+</section>
+<!-- ================= SMART RANKING ================= -->
+
+<section class="ranking">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Xếp hạng trường thông minh</h2>
+            <p>
+                Gợi ý các đơn vị đào tạo nổi bật trong hệ thống Đại học Đà Nẵng
+            </p>
+        </div>
+
+        <div class="ranking-grid">
+
+            <div class="rank-card top1">
+                <span>#1</span>
+                <h3>Đại học Bách khoa</h3>
+                <p>Kỹ thuật - Công nghệ</p>
+            </div>
+
+            <div class="rank-card top2">
+                <span>#2</span>
+                <h3>VKU</h3>
+                <p>CNTT - AI - An toàn thông tin</p>
+            </div>
+
+            <div class="rank-card top3">
+                <span>#3</span>
+                <h3>Đại học Kinh tế</h3>
+                <p>Kinh doanh - Logistics</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= AI CONSULTING ================= -->
+
+<section class="ai-section">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>AI Tư Vấn Ngành Học</h2>
+            <p>
+                Nhập sở thích và điểm số để nhận đề xuất ngành học phù hợp
+            </p>
+        </div>
+
+        <div class="ai-box">
+
+            <input
+                type="text"
+                id="interestInput"
+                placeholder="Ví dụ: Công nghệ, bảo mật, AI..."
+            >
+
+            <input
+                type="number"
+                id="scoreInput"
+                placeholder="Điểm xét tuyển của bạn"
+            >
+
+            <button id="aiSuggestBtn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Tư vấn ngay
+            </button>
+
+            <div id="aiResult">
+
+                <div class="result-placeholder">
+                    Kết quả tư vấn sẽ hiển thị tại đây
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <h2>
+            Khám phá ngành học phù hợp với tương lai của bạn
+        </h2>
+
+        <p>
+            Hệ thống hỗ trợ tra cứu điểm chuẩn, tính điểm,
+            so sánh trường và tư vấn tuyển sinh thông minh.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="nganh.html" class="btn primary">
+                Tra cứu ngành
+            </a>
+
+            <a href="tinhdiem.html" class="btn secondary">
+                Tính điểm ngay
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CHATBOT ================= -->
+
+<div id="chatbot">
+
+    <div id="chat-toggle">
+        <i class="fa-solid fa-robot"></i>
+    </div>
+
+    <div id="chat-window">
+
+        <div class="chat-header">
+            AI Tuyển Sinh UDN
+        </div>
+
+        <div class="chat-body" id="chatBody">
+
+            <div class="bot-message">
+                Xin chào 👋<br>
+                Hãy hỏi tôi:
+                <br><br>
+                • 24 điểm đậu VKU không?
+                <br>
+                • Ngành ATTT học phí bao nhiêu?
+                <br>
+                • Nên học VKU hay Bách khoa?
+            </div>
+
+        </div>
+
+        <div class="chat-input">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Nhập câu hỏi..."
+            >
+
+            <button id="sendBtn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <div class="container footer-compact">
+        <div class="footer-brand">
+            <div class="footer-logo-row">
+                <span class="footer-logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <h3>UDN Admission</h3>
+            </div>
+            <p>Hệ thống tư vấn tuyển sinh.</p>
+            <p>Chia sẽ tri thức - cùng nhau tiến bộ</p>
+        </div>
+
+        <div class="footer-member-grid">
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Nguyễn Bảo Minh </strong>
+                <a href="https://www.facebook.com/ngbaominh315?locale=vi_VN" aria-label="Facebook Thanh vien 1"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:minhnb.25ns@vku.udn.vn" aria-label="Gmail Thanh vien 1"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Nguyễn Phạm Phú Lộc</strong>
+                <a href="https://www.facebook.com/iamphuloccchmm?locale=vi_VN" aria-label="Facebook Thanh vien 2"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:locnpp.25s@vku.udn.vn" aria-label="Gmail Thanh vien 2"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Hà Huy Hoàng</strong>
+                <a href="https://www.facebook.com/huy.hoang.ha.488622?locale=vi_VN" aria-label="Facebook Thanh vien 3"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:hoanghh.25ns@vku.udn.vn" aria-label="Gmail Thanh vien 3"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Trần Trung Nguyên</strong>
+                <a href="https://www.facebook.com/trungnguyen.tran.37266?locale=vi_VN" aria-label="Facebook Thanh vien 4"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:nguyentt.25ns@vku.udn.vn" aria-label="Gmail Thanh vien 4"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 UDN Admission System · LẬP TRÌNH WEB · HTML + CSS + JavaScript
+        </div>
+    </div>
+</footer>
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast"></div>
+
+<!-- ================= JS ================= -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+    duration: 1000,
+    once: true
+});
+
+// Mobile menu toggle (đảm bảo nút 3 gạch hoạt động giống các trang khác)
+window.addEventListener('DOMContentLoaded', () => {
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.querySelector('header nav ul');
+
+    if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    }
+});
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="/js/data.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/ai.js"></script>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+<div id="schoolModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 30px; width: 90%; max-width: 600px; border-radius: 12px; position: relative; max-height: 90vh; overflow-y: auto;">
+        <span onclick="closeSchoolModal()" style="position: absolute; top: 10px; right: 20px; cursor: pointer; font-size: 24px;">&times;</span>
+        
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<style>
+    #schoolModal.show {
+        display: flex !important;
+    }
+</style>
+</body>
+</html>
+

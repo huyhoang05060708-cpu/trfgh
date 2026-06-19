@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính điểm xét tuyển | UDN Admission</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loader"></div>
+    <p style="color:#64748b;font-weight:600;">Đang tải dữ liệu...</p>
+</div>
+
+<header>
+    <div class="container nav-container">
+        <div class="logo">
+            <img src="/ima/logoudn.png" alt="UDN" onerror="this.src='https://via.placeholder.com/42?text=UDN'">
+            <span>UDN Admission</span>
+        </div>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="nganh.html">Tra cứu ngành</a></li>
+                <li><a href="tinhdiem.html" class="active">Tính điểm</a></li>
+                <li><a href="sosanh.html">So sánh trường</a></li>
+                <li><a href="map.html">Bản đồ</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button id="darkModeBtn"><i class="fa-solid fa-moon"></i></button>
+            <div class="menu-toggle" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </div>
+</header>
+
+<section class="score-section" style="padding:60px 0;">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>🧮 Tính điểm & Gợi ý ngành đỗ</h2>
+            <p>Nhập điểm 3 môn thi để xem tổng điểm và danh sách ngành bạn có thể đỗ</p>
+        </div>
+
+        <div class="score-container" data-aos="zoom-in">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px;">
+                <button id="tabTinhMon" class="btn-outline" style="border-radius:14px;">Tính điểm thi</button>
+                <button id="tabHocBa" class="btn-outline" style="border-radius:14px;">Tính điểm học bạ</button>
+            </div>
+
+            <!-- TAB: TÍNH THEO 3 MÔN -->
+            <div id="panelTinhMon" style="display:block;">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-1" style="color:var(--primary);margin-right:6px;"></i>Điểm Môn 1 (Toán / Văn...)</label>
+                    <input type="number" id="m1" step="0.1" min="0" max="10" placeholder="VD: 8.5">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-2" style="color:var(--secondary);margin-right:6px;"></i>Điểm Môn 2 (Lý / Anh...)</label>
+                    <input type="number" id="m2" step="0.1" min="0" max="10" placeholder="VD: 7.0">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-3" style="color:var(--success);margin-right:6px;"></i>Điểm Môn 3 (Hóa / Sử...)</label>
+                    <input type="number" id="m3" step="0.1" min="0" max="10" placeholder="VD: 9.0">
+                </div>
+
+                <button id="btnTinhDiem" class="detail-btn" style="border-radius:12px;font-size:1rem;padding:14px;">
+                    <i class="fa-solid fa-calculator"></i> Tính toán ngay
+                </button>
+            </div>
+
+            <!-- TAB: TÍNH THEO HỌC BẠ -->
+            <div id="panelHocBa" style="display:none;">
+                <div style="margin-bottom:14px; text-align:left;">
+                    <div style="font-weight:800;color:var(--primary);margin-bottom:6px;">Điểm học bạ (3 môn x 3 năm)</div>
+                    <div style="font-size:.92rem;color:var(--text-muted);">
+                        Điểm cuối = trung bình 3 năm.
+                    </div>
+                </div>
+
+                <div class="score-container" style="width:100%;max-width:560px;margin:0 auto;background:var(--bg-main);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sm);padding:18px;">
+                    <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin:0 auto;">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;padding:10px 12px;background:rgba(var(--primary-rgb),.06);border:none;">Môn</th>
+                                <th style="text-align:center;padding:10px 12px;background:rgba(var(--primary-rgb),.06);border:none;">Năm 1</th>
+                                <th style="text-align:center;padding:10px 12px;background:rgba(var(--primary-rgb),.06);border:none;">Năm 2</th>
+                                <th style="text-align:center;padding:10px 12px;background:rgba(var(--primary-rgb),.06);border:none;">Năm 3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding:12px 12px;font-weight:800;">Môn 1</td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:42px;font-size:1.02rem;padding-left: 10px" type="number" id="hb_m1_y1" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem;padding-left: 10px" type="number" id="hb_m1_y2" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem;padding-left: 10px" type="number" id="hb_m1_y3" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:12px 12px;font-weight:800;">Môn 2</td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem;padding-left: 10px" type="number" id="hb_m2_y1" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem;padding-left: 10px" type="number" id="hb_m2_y2" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem;padding-left: 10px" type="number" id="hb_m2_y3" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:12px 12px;font-weight:800;">Môn 3</td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem;padding-left: 10px" type="number" id="hb_m3_y1" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem;padding-left: 10px" type="number" id="hb_m3_y2" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                                <td style="padding:10px;text-align:center;">
+                                    <input style="width:92px;height:44px;font-size:1.05rem; padding-left: 10px;" type="number" id="hb_m3_y3" step="0.1" min="0" max="10" placeholder=""/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="btnTinhHocBa" class="detail-btn" style="margin-top:14px;border-radius:12px;font-size:1rem;padding:14px;width:100%;max-width:420px;">
+                    <i class="fa-solid fa-calculator"></i> Tính điểm học bạ
+                </button>
+            </div>
+
+
+            <div id="scoreResult" style="margin-top:20px;text-align:center;font-size:1.15rem;font-weight:700;color:var(--text-main);padding:16px;background:var(--bg-main);border-radius:12px;display:none;"></div>
+        </div>
+
+
+        <div id="passMajors" style="margin-top:48px;"></div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-compact">
+        <div class="footer-brand">
+            <div class="footer-logo-row">
+                <span class="footer-logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <h3>UDN Admission</h3>
+            </div>
+            <p>He thong tu van tuyen sinh thong minh danh cho sinh vien.</p>
+            <p>Chia se tri thuc - Cung nhau tien bo.</p>
+        </div>
+
+        <div class="footer-member-grid">
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 1</strong>
+                <a href="#" aria-label="Facebook Thanh vien 1"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 1"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 2</strong>
+                <a href="#" aria-label="Facebook Thanh vien 2"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 2"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 3</strong>
+                <a href="#" aria-label="Facebook Thanh vien 3"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 3"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 4</strong>
+                <a href="#" aria-label="Facebook Thanh vien 4"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 4"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 UDN Admission System · Do An Co So 1 · HTML + CSS + JavaScript
+        </div>
+    </div>
+</footer>
+
+<div id="toast"></div>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init({ duration: 800, once: true });</script>
+<script src="/js/data.js"></script>
+<script src="/js/score.js"></script>
+<script>
+    document.getElementById("darkModeBtn").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const d = document.body.classList.contains("dark");
+        localStorage.setItem("darkMode", d);
+        document.getElementById("darkModeBtn").innerHTML = d ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    });
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark");
+        document.getElementById("darkModeBtn").innerHTML = '<i class="fa-solid fa-sun"></i>';
+    }
+    document.getElementById("mobileMenuBtn").addEventListener("click", () =>
+        document.getElementById("navMenu").classList.toggle("active"));
+    // Show kết quả
+    document.addEventListener("dataLoaded", () => {
+        document.getElementById("btnTinhDiem")?.addEventListener("click", () => {
+            const el = document.getElementById("scoreResult");
+            if (el) el.style.display = "block";
+        });
+    });
+</script>
+</body>
+</html>

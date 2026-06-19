@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu ngành học | UDN Admission</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loader"></div>
+    <p style="color:#64748b;font-weight:600;">Đang tải dữ liệu...</p>
+</div>
+
+<header>
+    <div class="container nav-container">
+        <div class="logo">
+            <img src="/ima/logoudn.png" alt="UDN" onerror="this.src='https://via.placeholder.com/42?text=UDN'">
+            <span>UDN Admission</span>
+        </div>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="nganh.html" class="active">Tra cứu ngành</a></li>
+                <li><a href="tinhdiem.html">Tính điểm</a></li>
+                <li><a href="sosanh.html">So sánh trường</a></li>
+                <li><a href="map.html">Bản đồ</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button id="darkModeBtn"><i class="fa-solid fa-moon"></i></button>
+            <div class="menu-toggle" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </div>
+</header>
+
+<main class="container" style="padding:36px 15px;min-height:80vh;">
+    <div class="section-title" data-aos="fade-down">
+        <h2>Tra cứu thông tin tuyển sinh</h2>
+        <p>Tìm kiếm điểm chuẩn, học phí và các ngành học trong hệ thống ĐH Đà Nẵng</p>
+    </div>
+
+    <div class="search-layout">
+
+        <!-- SIDEBAR BỘ LỌC -->
+        <aside class="filter-sidebar" data-aos="fade-right">
+            <h3 style="margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:10px;font-size:1rem;">
+                <i class="fa-solid fa-filter" style="color:var(--primary);"></i> Bộ lọc tìm kiếm
+            </h3>
+
+            <div class="filter-group">
+                <label><i class="fa-solid fa-keyboard" style="color:var(--primary);width:18px;"></i> Từ khóa</label>
+                <input type="text" id="filterKeyword" class="input-control" placeholder="Tên ngành / Mã ngành...">
+            </div>
+
+            <div class="filter-group">
+                <label><i class="fa-solid fa-building-columns" style="color:var(--primary);width:18px;"></i> Đơn vị đào tạo</label>
+                <select id="filterSchool" class="input-control">
+                    <option value="">-- Tất cả các trường --</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="fa-solid fa-layer-group" style="color:var(--primary);width:18px;"></i> Nhóm ngành</label>
+                <select id="filterGroup" class="input-control">
+                    <option value="">-- Tất cả nhóm ngành --</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="fa-solid fa-money-bill-wave" style="color:var(--primary);width:18px;"></i> Học phí tối đa</label>
+                <select id="filterTuition" class="input-control">
+                    <option value="999000000">Không giới hạn</option>
+                    <option value="20000000">Dưới 20 triệu</option>
+                    <option value="30000000">Dưới 30 triệu</option>
+                    <option value="40000000">Dưới 40 triệu</option>
+                    <option value="50000000">Dưới 50 triệu</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="fa-solid fa-trophy" style="color:var(--primary);width:18px;"></i> Điểm chuẩn tối đa (2024)</label>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <input type="range" id="filterScore" min="15" max="30" step="0.5" value="30" style="flex:1;accent-color:var(--primary);">
+                    <span id="scoreVal" style="font-weight:800;color:var(--primary);min-width:36px;text-align:right;">30</span>
+                </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+                <button id="btnShowFavorites" class="btn-outline" style="justify-content:center;display:flex;align-items:center;gap:8px;">
+                    <i class="fa-solid fa-heart" style="color:#ef4444;"></i> Ngành yêu thích
+                </button>
+                <button id="btnResetFilter" class="btn-outline" style="justify-content:center;display:flex;align-items:center;gap:8px;">
+                    <i class="fa-solid fa-rotate-right"></i> Đặt lại bộ lọc
+                </button>
+            </div>
+        </aside>
+
+        <!-- KẾT QUẢ -->
+        <section class="results-area">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+                <h3 style="color:var(--text-main);font-size:1.1rem;">
+                    Kết quả: <span id="resultCount" style="color:var(--primary);font-weight:900;">0</span> ngành
+                </h3>
+                <span style="font-size:.85rem;color:var(--text-muted);">
+                    <i class="fa-solid fa-heart" style="color:#ef4444;"></i> Bấm tim để lưu ngành yêu thích
+                </span>
+            </div>
+            <div id="majorList" class="major-list"></div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <div class="container footer-compact">
+        <div class="footer-brand">
+            <div class="footer-logo-row">
+                <span class="footer-logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <h3>UDN Admission</h3>
+            </div>
+            <p>He thong tu van tuyen sinh thong minh danh cho sinh vien.</p>
+            <p>Chia se tri thuc - Cung nhau tien bo.</p>
+        </div>
+
+        <div class="footer-member-grid">
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 1</strong>
+                <a href="#" aria-label="Facebook Thanh vien 1"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 1"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 2</strong>
+                <a href="#" aria-label="Facebook Thanh vien 2"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 2"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 3</strong>
+                <a href="#" aria-label="Facebook Thanh vien 3"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 3"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 4</strong>
+                <a href="#" aria-label="Facebook Thanh vien 4"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 4"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 UDN Admission System · Do An Co So 1 · HTML + CSS + JavaScript
+        </div>
+    </div>
+</footer>
+<div id="toast"></div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init({ duration: 800, once: true });</script>
+<script src="/js/data.js"></script>
+<script src="/js/search.js"></script>
+<script>
+    document.getElementById("darkModeBtn").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const d = document.body.classList.contains("dark");
+        localStorage.setItem("darkMode", d);
+        document.getElementById("darkModeBtn").innerHTML = d
+            ? '<i class="fa-solid fa-sun"></i>'
+            : '<i class="fa-solid fa-moon"></i>';
+    });
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark");
+        document.getElementById("darkModeBtn").innerHTML = '<i class="fa-solid fa-sun"></i>';
+    }
+    document.getElementById("mobileMenuBtn").addEventListener("click", () =>
+        document.getElementById("navMenu").classList.toggle("active")
+    );
+</script>
+</body>
+</html>

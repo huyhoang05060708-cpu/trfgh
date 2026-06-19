@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So sánh trường | UDN Admission</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loader"></div>
+    <p style="color:#64748b;font-weight:600;">Đang tải dữ liệu...</p>
+</div>
+
+<header>
+    <div class="container nav-container">
+        <div class="logo">
+            <img src="/ima/logoudn.png" alt="UDN" onerror="this.src='https://via.placeholder.com/42?text=UDN'">
+            <span>UDN Admission</span>
+        </div>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="nganh.html">Tra cứu ngành</a></li>
+                <li><a href="tinhdiem.html">Tính điểm</a></li>
+                <li><a href="sosanh.html" class="active">So sánh trường</a></li>
+                <li><a href="map.html">Bản đồ</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button id="darkModeBtn"><i class="fa-solid fa-moon"></i></button>
+            <div class="menu-toggle" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </div>
+</header>
+
+<section class="compare-section" style="padding:60px 0;">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>⚖️ So sánh các Trường Đại học</h2>
+            <p>Chọn 2 trường để xem chi tiết và so sánh thông tin tuyển sinh</p>
+        </div>
+
+        <div class="compare-selectors" data-aos="fade-up">
+            <div class="select-box">
+                <label><i class="fa-solid fa-building-columns" style="color:var(--primary);margin-right:6px;"></i>Trường thứ nhất:</label>
+                <select id="schoolSelect1"></select>
+            </div>
+            <button id="btnCompare" class="detail-btn" style="border-radius:12px;padding:12px 28px;width:auto;">
+                <i class="fa-solid fa-code-compare"></i> So sánh
+            </button>
+            <div class="select-box">
+                <label><i class="fa-solid fa-building-columns" style="color:var(--secondary);margin-right:6px;"></i>Trường thứ hai:</label>
+                <select id="schoolSelect2"></select>
+            </div>
+        </div>
+
+        <div class="compare-result-grid" data-aos="fade-up">
+            <div id="compareCol1" style="background:var(--bg-white);padding:28px;border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--primary);">
+                <p style="text-align:center;color:var(--gray);padding:40px 0;">
+                    <i class="fa-solid fa-arrow-up" style="display:block;font-size:2rem;margin-bottom:12px;"></i>
+                    Chọn trường và bấm So sánh
+                </p>
+            </div>
+            <div id="compareCol2" style="background:var(--bg-white);padding:28px;border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--secondary);">
+                <p style="text-align:center;color:var(--gray);padding:40px 0;">
+                    <i class="fa-solid fa-arrow-up" style="display:block;font-size:2rem;margin-bottom:12px;"></i>
+                    Chọn trường và bấm So sánh
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-compact">
+        <div class="footer-brand">
+            <div class="footer-logo-row">
+                <span class="footer-logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <h3>UDN Admission</h3>
+            </div>
+            <p>He thong tu van tuyen sinh thong minh danh cho sinh vien.</p>
+            <p>Chia se tri thuc - Cung nhau tien bo.</p>
+        </div>
+
+        <div class="footer-member-grid">
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 1</strong>
+                <a href="#" aria-label="Facebook Thanh vien 1"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 1"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 2</strong>
+                <a href="#" aria-label="Facebook Thanh vien 2"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 2"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 3</strong>
+                <a href="#" aria-label="Facebook Thanh vien 3"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 3"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+            <div class="footer-member-card">
+                <h4><i class="fa-solid fa-user-graduate"></i> Thanh Vien</h4>
+                <strong>Thanh vien 4</strong>
+                <a href="#" aria-label="Facebook Thanh vien 4"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                <a href="mailto:" aria-label="Gmail Thanh vien 4"><i class="fa-solid fa-at"></i><span>Gmail</span></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 UDN Admission System · Do An Co So 1 · HTML + CSS + JavaScript
+        </div>
+    </div>
+</footer>
+
+<div id="toast"></div>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init({ duration: 800, once: true });</script>
+<script src="/js/data.js"></script>
+<script src="/js/compare.js"></script>
+<script>
+    document.getElementById("darkModeBtn").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const d = document.body.classList.contains("dark");
+        localStorage.setItem("darkMode", d);
+        document.getElementById("darkModeBtn").innerHTML = d ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    });
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark");
+        document.getElementById("darkModeBtn").innerHTML = '<i class="fa-solid fa-sun"></i>';
+    }
+    document.getElementById("mobileMenuBtn").addEventListener("click", () =>
+        document.getElementById("navMenu").classList.toggle("active"));
+</script>
+</body>
+</html>
